@@ -1,0 +1,12 @@
+---
+description: Modo revisão — só implementar quando pedido; ideias vão para melhorias
+alwaysApply: true
+---
+
+# Revisão e backlog
+
+Neste projeto, discussões de arquitetura/API/fluxo são **só análise** até o usuário pedir explicitamente para criar ou implementar algo.
+
+- Dúvida / “faz sentido?” / “é possível?” → responder; **não** criar código, notebook, script, endpoint ou PR.
+- Ideia acordada para depois → anotar em `docs/architecture-sagemaker/melhorias-futuras-put-job.md` (ou arquivo de melhorias que o usuário indicar). Issues de backlog só quando pedido.
+- Implementar / “cria” / “faz” / “adiciona no código” → aí sim executar.
