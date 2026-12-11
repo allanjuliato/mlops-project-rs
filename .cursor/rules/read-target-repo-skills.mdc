@@ -1,0 +1,12 @@
+---
+description: Sempre ler skills, rules e AGENTS.md do repositório alvo antes de criar ou editar arquivos fora do workspace atual.
+alwaysApply: true
+---
+
+# Ler skills do repositório alvo
+
+Antes de criar, mover ou editar arquivos em **outro repositório** (por exemplo `carboncloud-infrastructure`, `remote-sensing-crop-models`, `carboncloud-dataops`, `carboncloud-model-example`), **sempre**:
+
+1. Verificar se existem `.cursor/skills/`, `.cursor/rules/`, `AGENTS.md` ou `CLAUDE.md` na raiz do repositório alvo.
+2. Ler as skills relevantes ao tipo de tarefa (ex.: `terraform-module`, `terraform-steps`, `naming-conventions`, `terraform-verify`) antes de escrever qualquer arquivo.
+3. Reutilizar módulos e convenções já existentes no repositório alvo em vez de duplicar recursos ou inventar padrões novos.

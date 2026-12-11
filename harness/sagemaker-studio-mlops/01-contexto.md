@@ -15,7 +15,7 @@ Código e bake da imagem: `/home/dnyyd/remote-sensing-crop-models` (`Dockerfile.
 
 ## Atores / consumidores
 
-- Time de Ciência de Dados: exploração e treino no Studio, via SSO.
+- Time de Ciência de Dados (3 DS hoje): exploração e treino no Studio, via SSO. Acesso total ao bucket de ML (DEC-03).
 - Cloud / MLOps / DevOps (você): domínio, IAM, bucket, registry e a troca da imagem que o batch usa.
 
 ## Escopo
@@ -32,8 +32,9 @@ IaC em `/home/dnyyd/carboncloud-infrastructure/`, stack nova. Este repositório 
 ## Não-escopo
 
 - Reescrever o fluxo de `put_job` (SQS, EventBridge, teto de jobs). A troca de versão é a imagem do Model que já existe.
-- Endpoint real-time, Feature Store, Canvas, SageMaker Unified Studio, Model Monitor de endpoint.
-- Domínio Studio em prd.
+- Implementar endpoints para o Cycle Crop agora. A estrutura do template deve suportar batch, endpoint ou ambos (DEC-13).
+- Feature Store, Canvas, SageMaker Unified Studio / DataZone (DEC-01), Model Monitor de endpoint.
+- Domínio Studio em prd (DEC-02).
 - Orquestração de treino no Airflow do EKS.
 - SageMaker Pipelines e apply automático do tfvars (ver `backlog.md`).
 
@@ -41,7 +42,9 @@ IaC em `/home/dnyyd/carboncloud-infrastructure/`, stack nova. Este repositório 
 
 - Terraform deste ambiente fica em `carboncloud-infrastructure`.
 - Padrão do repo: `np` / `prd`, `us-east-1`, bucket `carboncloud-<env>-use1-<project>`.
-- Studio entra na VPC já usada pelo np: `vpc-03071253df7268e29`, subnets privadas de `environments/np/01-network`. Sem VPC nova.
+- Studio entra na VPC já usada pelo np: `vpc-03071253df7268e29`, modo `VPCOnly`. Sem VPC nova. Qual subnet usar está em aberto (DEC-06).
+- Escala prevista: vários modelos por escopo (`remote-sensing` hoje) e vários escopos no futuro. 1 domínio e 1 bucket por ambiente; modelos e escopos se separam por prefixo, repo e Model Package Group.
+- Dataset de treino hoje no BigQuery; a estratégia de cópia para o S3 está em aberto (DEC-08).
 - Login do Studio por SSO (IAM Identity Center).
 - A role `cycle-crop-transform` continua sendo a do batch. O Studio tem role própria.
 - Pesos hoje são assados na imagem (gitignored). A tag da imagem é a unidade que o Transform sabe executar.

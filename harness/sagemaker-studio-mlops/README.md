@@ -18,4 +18,4 @@
 
 ## Notas
 
-Bootstrap em 2026-11-17. Brainstorm do Cycle Crop: uma imagem ECR com quatro famílias é a versão do batch; Studio via SSO na VPC np; métricas e drift no bucket de ML. Código em `remote-sensing-crop-models`.
+Bootstrap em 2026-11-17. Brainstorm do Cycle Crop. Em 2026-11-26 as decisões foram consolidadas como `DEC-01` a `DEC-18` em `03-decisoes.md`: 8 fechadas, 8 parciais, 2 abertas (DEC-10, DEC-14). O que falta decidir e verificar está também em `to-do.md` na raiz do repo. Código do modelo em `remote-sensing-crop-models`.

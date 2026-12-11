@@ -1,0 +1,15 @@
+---
+description: Acesso AWS somente leitura com o profile np--administrator
+alwaysApply: true
+---
+
+# AWS somente leitura
+
+Neste projeto, o agente tem acesso à AWS apenas para leitura, usando o profile `np--administrator`.
+
+- Pode usar somente comandos de leitura da AWS CLI: `describe-*`, `get-*`, `list-*`, `sts get-caller-identity`, `ssm get-parameter` (sem `--with-decryption`, a menos que o usuário peça).
+- Não pode criar, alterar, remover ou associar nenhum recurso na AWS. Isso inclui `create-*`, `delete-*`, `update-*`, `put-*`, `modify-*`, `associate-*`, `disassociate-*`, `attach-*`, `detach-*`, `tag-*`, `run-*`, `start-*`, `stop-*`, `invoke`, `s3 cp/mv/rm/sync` e `aws sso login` com qualquer ação que mude estado.
+- Não pode rodar `terraform apply`, `terraform destroy`, `terraform import`, `terraform state rm/mv` ou `terraform force-unlock`. `terraform plan` só quando o usuário pedir explicitamente, e sem `-out` que grave arquivo fora de `/tmp`.
+- Não grava em `.terraform/` nem no state. Validações de Terraform usam cópia em `/tmp` com `terraform init -backend=false`.
+- Se a tarefa exigir uma escrita na AWS, parar, explicar o comando que seria necessário e pedir que o usuário execute ou autorize.
+- Credenciais, tokens e valores de SSM não devem ser exibidos no chat.

@@ -1,14 +1,24 @@
 # Pré-requisitos
 
-- Repo de IaC: `/home/dnyyd/carboncloud-infrastructure/` (`bayer-int/carboncloud-infrastructure`); Terraform 1.14.8; state por layer.
-- Código do modelo e da imagem: `/home/dnyyd/remote-sensing-crop-models` (`Dockerfile.sagemaker`, `scripts/build-push-sagemaker.sh`, `docs/sagemaker-batch-transform.md`).
-- Região `us-east-1`. Este ambiente começa em `np`.
+- Repo de IaC: `/home/dnyyd/carboncloud-infrastructure/` (`bayer-int/carboncloud-infrastructure`); Terraform 1.14.8; state por layer em `carboncloud-np-use1-devops-terraform`.
+- Camadas np existentes: `00-cdc-s3`, `00-ecr-repos`, `00-irsa`, `01-network`, `02-api-gateway`, `02-cluster`, `03-cluster-config`, `03-rs-delivery`, `04-bootstrap`, `05-app-of-apps`. prd não tem `02-api-gateway` nem `03-rs-delivery`.
+- CI do infra: `.github/workflows/deploy.yml` (OIDC com `secrets.AWS_ROLE_ARN`, runners self-hosted, dispara em push na `main` sob `environments/np|prd/**`).
+- Código do modelo e da imagem: `/home/dnyyd/remote-sensing-crop-models` (`Dockerfile.sagemaker`, `scripts/build-push-sagemaker.sh`, `docs/sagemaker-batch-transform.md`, notebooks P01–P04).
+- Referência de outro domínio: `/home/dnyyd/baiflow` (SageMaker Unified Studio / DataZone via CloudFormation; MLflow por projeto; repos GitHub por template). Não replicar (DEC-01).
+- Região `us-east-1`. Ambiente inicial `np`.
 - Inferência atual: `environments/np/03-rs-delivery/sagemaker.tf` — ECR `carboncloud-cycle-crop-batch`, role `cycle-crop-transform`, `aws_sagemaker_model` quando `sagemaker_model_image_uri` está setado. `put_job` usa esse ModelName.
 - Famílias assadas na imagem: `s2l8l9_model/v0/*.joblib`, `models/planting_harvesting/`, `models/crop/`, `models/soil_management/`.
-- Login Studio: SSO (IAM Identity Center). Falta o grupo/usuários que entram no domínio.
-- Rede existente, sem VPC nova: `vpc-03071253df7268e29`; subnets `subnet-0a5e643db353811da` e `subnet-0240166c9640c4660` (`environments/np/01-network/terraform.tfvars`). Endpoints já criados: S3, SSM, Lambda. Studio VPC-only ainda pede endpoints de SageMaker, logs, ECR e STS.
-- Bucket de uploads do delivery (`carboncloud-<env>-use1-rs-delivery-uploads`) segue só com payload de inferência. ML pede bucket novo, mesmo padrão de nome.
-- GEE em runtime do batch: SSM `/carboncloud/gee`. Treino/avaliação usam dataset no S3.
-- Não há domínio Studio, Model Package Group nem bucket de ML no Terraform.
-- Permissão da conta para `CreateDomain` via Terraform (ou produto de Service Catalog) ainda não confirmada.
-- Conjunto rotulado que serve de referência para comparar v2 e v3 ainda não está no S3.
+- Rede np: VPC `vpc-03071253df7268e29`; subnets primárias `subnet-0a5e643db353811da`, `subnet-0240166c9640c4660`; subnets de pod `100.64.0.0/16` (`modules/subnets`, AZs a/b). Endpoints existentes: S3, SSM, Lambda.
+- Endpoints a criar para Studio VPC-only: `sagemaker.api`, `sagemaker.runtime`, Studio/notebook, `sts`, `logs`, `ecr.api`, `ecr.dkr`.
+- Bucket de uploads do delivery (`carboncloud-<env>-use1-rs-delivery-uploads`) segue só com payload de inferência. ML usa bucket novo (nome proposto `carboncloud-np-use1-ml`).
+- GEE em runtime do batch: SSM `/carboncloud/gee`.
+- Dataset de treino no BigQuery. Falta credencial GCP e definir quem copia para o S3.
+- Não há domínio Studio, Model Package Group, MLflow nem bucket de ML no Terraform.
+- Código de treino não está em `remote-sensing-crop-models` (só inferência); `configs/` aponta para `../model_1_standalone_v1.1/` e `./experimentos/dataset_v4`. Falta achar onde o treino vive hoje (perguntar aos DS).
+- Conjunto rotulado de referência para comparar v2 e v3 ainda não está no S3.
+- Verificar: IPs livres (`AvailableIpAddressCount`) e rota de saída das subnets (DEC-06).
+- Verificar: IAM Identity Center em `us-east-1`, conta np na mesma organização, lista ou grupo dos 3 DS (DEC-05).
+- Verificar: permissão da conta para `CreateDomain` via Terraform (ou Service Catalog).
+- Verificar: disponibilidade e custo do MLflow gerenciado na conta (inclusive opção serverless).
+- Verificar: saída da VPC para `github.com`, PyPI, BigQuery e GEE.
+- Verificar: np e prd são contas AWS separadas? (DEC-18)

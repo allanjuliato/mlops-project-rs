@@ -4,7 +4,7 @@ Ordem atual de execução (mutável). Status: `draft | active | done | dropped`.
 
 | # | Arquivo | Status | Propósito (1 linha) | Notas / mudança |
 |---|---------|--------|---------------------|-----------------|
-| — | — | — | — | Sem planos; ainda em brainstorm. |
+| P01 | `P01-dominio-studio-np.md` | draft | Domínio SageMaker Studio em np para os 3 DS (primeiro passo de infra) | Bloqueado por DEC-05, DEC-06, login AWS e `CreateDomain` |
 
 ## Como usar
 
