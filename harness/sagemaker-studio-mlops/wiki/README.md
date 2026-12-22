@@ -5,19 +5,12 @@
 
 ## Status
 
-`stub` <!-- stub \| draft \| np-closed -->
+`draft` <!-- stub \| draft \| np-closed -->
 
 ## Páginas
 
-<!-- Acrescentar arquivos nesta pasta e linkar aqui, por exemplo:
-- 01-visao-geral-e-fluxo.md
-- 02-servicos.md
-- 03-contratos.md
-- 04-dados-e-layout.md
-- 05-roteiro-demo.md
--->
-
--
+- [01 — Fluxo de Trabalho do DS (do Template à Produção)](./01-fluxo-trabalho-ds.md)
+- [02 — Conceitos e Decisões do Fluxo MLOps](./02-conceitos-e-decisoes-mlops.md)
 
 ## Fonte
 
