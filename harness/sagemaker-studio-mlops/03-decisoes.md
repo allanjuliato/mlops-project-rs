@@ -48,7 +48,7 @@ Status: `fechada` (decidida) · `parcial` (direção decidida, detalhe aberto) �
 - No nosso caso, cada e-mail vira um `aws_sagemaker_user_profile` com `single_sign_on_user_identifier = "UserName"`. A validar no provider antes do apply.
 - O `identity_store_id` do baiflow (`d-906787179d`) é da conta dele (888453254797). A conta np tem o seu, a confirmar.
 - Grupo do Identity Center fica como evolução futura.
-
+  dei
 ### DEC-06 — subnet
 - Opções: (a) subnets primárias das Lambdas (`subnet-0a5e643db353811da`, `subnet-0240166c9640c4660`); (b) subnets secundárias de pod (`modules/subnets`, `100.64.0.0/16`, /20, AZs a/b); (c) subnets dedicadas via Service Catalog `vpc-add-unreserved-cidr`.
 - Contra (b): foram criadas para pods do EKS (competição por IP); faixa "unreserved", normalmente não roteável pela rede corporativa; o módulo só cria a subnet, a rota de saída não está nele.
